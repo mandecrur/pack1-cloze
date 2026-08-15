@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Práctica de inglés — Grupo 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F2F4F7;
+    --card: #FFFFFF;
+    --ink: #1C222B;
+    --ink-soft: #4B5563;
+    --navy: #16233D;
+    --accent: #2E74B5;
+    --accent-soft: #E7EFF7;
+    --good: #2E7D32;
+    --good-soft: #E9F5EA;
+    --bad: #B3261E;
+    --bad-soft: #FBEAEA;
+    --line: #DDE2E9;
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.55;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(242, 244, 247, 0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .topbar-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--navy);
+  }
+
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  .progress-bar {
+    width: 90px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--line);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+
+  header.hero {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 40px 20px 8px;
+    text-align: center;
+  }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(26px, 4.5vw, 36px);
+    color: var(--navy);
+    margin: 0 0 12px;
+    letter-spacing: -0.01em;
+  }
+
+  .instructions {
+    color: var(--ink-soft);
+    font-size: 15px;
+    margin: 0 auto;
+    max-width: 520px;
+  }
+
+  main {
+    flex: 1;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 20px 20px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .page[hidden] {
+    display: none;
+  }
+
+  .text-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .passage {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--ink);
+    background: var(--accent-soft);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+  }
+
+  .active-blank {
+    background: var(--navy);
+    color: #fff;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 2px 8px;
+    border-radius: 5px;
+    margin: 0 2px;
+  }
+
+  .inactive-blank {
+    color: #9CA3AF;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  .exercise-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px 28px 24px;
+    box-shadow: 0 1px 2px rgba(20, 30, 50, 0.05);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-head {
+    margin-bottom: 16px;
+  }
+
+  .ex-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+
+  .q-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+  }
+
+  .opt:hover { border-color: var(--accent); }
+
+  .opt.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .opt-letter {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-right: 6px;
+  }
+
+  .opt.correct-reveal {
+    border-color: var(--good);
+    background: var(--good-soft);
+  }
+  .opt.correct-reveal .opt-letter { color: var(--good); }
+
+  .opt.incorrect-reveal {
+    border-color: var(--bad);
+    background: var(--bad-soft);
+  }
+  .opt.incorrect-reveal .opt-letter { color: var(--bad); }
+
+  .q-footer {
+    margin-top: auto;
+  }
+
+  .reveal-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+    background: transparent;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    padding: 8px 16px;
+    cursor: pointer;
+  }
+
+  .reveal-btn:hover { background: var(--accent-soft); }
+
+  .reveal-btn[data-state="shown"] {
+    color: var(--ink-soft);
+    border-color: var(--line);
+  }
+
+  .answer-panel {
+    margin-top: 14px;
+    background: var(--good-soft);
+    border-left: 3px solid var(--good);
+    border-radius: 6px;
+    padding: 12px 16px;
+  }
+
+  .justificacion {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  .just-label {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--good);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .pager-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--navy);
+    border: none;
+    border-radius: 999px;
+    padding: 10px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pager-btn:disabled {
+    background: var(--line);
+    color: #9CA3AF;
+    cursor: not-allowed;
+  }
+
+  .pager-btn:not(:disabled):hover { background: var(--accent); }
+
+  .pager-jump {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pager-jump input {
+    width: 46px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    text-align: center;
+    padding: 6px 4px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  footer {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 4px 20px 32px;
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    text-align: center;
+  }
+
+  @media (max-width: 600px) {
+    .exercise-card { padding: 20px 18px 18px; }
+    .passage { font-size: 15.5px; padding: 16px 18px; }
+    .pager { flex-wrap: wrap; }
+    .pager-jump { order: 3; width: 100%; justify-content: center; margin-top: 6px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <span class="topbar-title">Grupo 1 · Práctica de inglés</span>
+    <div class="progress-wrap">
+      <span id="progress-label">0 / 40 revisadas</span>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <span class="eyebrow">Práctica de inglés · Grupo 1 de 4</span>
+    <h1>40 ejercicios de cloze para practicar</h1>
+    <p class="instructions">
+      Lee el fragmento de texto y elige la opción correcta para el espacio resaltado.
+      Pulsa <strong>Ver respuesta</strong> para comprobarla y leer la justificación.
+    </p>
+  </header>
+
+  <main>
+    
+  <section class="page" data-index="0" >
+    <div class="text-tag">Texto 1 de 8 · Sleep and Productivity</div>
+    <div class="passage">Getting enough sleep is often the first thing people <mark class="active-blank">(1)</mark> when their schedules get busy. Research shows, however, that quality sleep is directly linked <span class="inactive-blank">____</span> better memory and decision-making. Even losing just one hour of sleep per night <span class="inactive-blank">____</span> significantly affect concentration the next day. Experts recommend keeping a consistent bedtime, <span class="inactive-blank">____</span> on weekends, to help regulate the body&#39;s internal clock. <span class="inactive-blank">____</span> occasional late nights, most healthy adults need between seven and nine hours of sleep to function well.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 1 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">sacrifice</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">sacrifices</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">sacrificing</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>Verbo en presente simple; el sujeto &#39;people&#39; es plural, así que el verbo va sin -s.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="1" hidden>
+    <div class="text-tag">Texto 1 de 8 · Sleep and Productivity</div>
+    <div class="passage">Getting enough sleep is often the first thing people <span class="inactive-blank">____</span> when their schedules get busy. Research shows, however, that quality sleep is directly linked <mark class="active-blank">(2)</mark> better memory and decision-making. Even losing just one hour of sleep per night <span class="inactive-blank">____</span> significantly affect concentration the next day. Experts recommend keeping a consistent bedtime, <span class="inactive-blank">____</span> on weekends, to help regulate the body&#39;s internal clock. <span class="inactive-blank">____</span> occasional late nights, most healthy adults need between seven and nine hours of sleep to function well.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 2 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">to</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">with</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">about</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>Colocación fija: &#39;linked to&#39; (relacionado con).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="2" hidden>
+    <div class="text-tag">Texto 1 de 8 · Sleep and Productivity</div>
+    <div class="passage">Getting enough sleep is often the first thing people <span class="inactive-blank">____</span> when their schedules get busy. Research shows, however, that quality sleep is directly linked <span class="inactive-blank">____</span> better memory and decision-making. Even losing just one hour of sleep per night <mark class="active-blank">(3)</mark> significantly affect concentration the next day. Experts recommend keeping a consistent bedtime, <span class="inactive-blank">____</span> on weekends, to help regulate the body&#39;s internal clock. <span class="inactive-blank">____</span> occasional late nights, most healthy adults need between seven and nine hours of sleep to function well.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 3 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">can</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">must</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">should</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>&#39;Can&#39; expresa posibilidad, no obligación ni recomendación, que es lo que pide el contexto.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="3" hidden>
+    <div class="text-tag">Texto 1 de 8 · Sleep and Productivity</div>
+    <div class="passage">Getting enough sleep is often the first thing people <span class="inactive-blank">____</span> when their schedules get busy. Research shows, however, that quality sleep is directly linked <span class="inactive-blank">____</span> better memory and decision-making. Even losing just one hour of sleep per night <span class="inactive-blank">____</span> significantly affect concentration the next day. Experts recommend keeping a consistent bedtime, <mark class="active-blank">(4)</mark> on weekends, to help regulate the body&#39;s internal clock. <span class="inactive-blank">____</span> occasional late nights, most healthy adults need between seven and nine hours of sleep to function well.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 4 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">even</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">despite</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">although</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>&#39;Even&#39; (adverbio) enfatiza un caso incluido dentro de una regla general: &#39;even on weekends&#39;.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="4" hidden>
+    <div class="text-tag">Texto 1 de 8 · Sleep and Productivity</div>
+    <div class="passage">Getting enough sleep is often the first thing people <span class="inactive-blank">____</span> when their schedules get busy. Research shows, however, that quality sleep is directly linked <span class="inactive-blank">____</span> better memory and decision-making. Even losing just one hour of sleep per night <span class="inactive-blank">____</span> significantly affect concentration the next day. Experts recommend keeping a consistent bedtime, <span class="inactive-blank">____</span> on weekends, to help regulate the body&#39;s internal clock. <mark class="active-blank">(5)</mark> occasional late nights, most healthy adults need between seven and nine hours of sleep to function well.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 5 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">Despite</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">Although</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">However</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>&#39;Despite&#39; + sustantivo/frase nominal (&#39;occasional late nights&#39;); &#39;although&#39; exigiría una cláusula completa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="5" hidden>
+    <div class="text-tag">Texto 2 de 8 · Urban Gardening</div>
+    <div class="passage">More city dwellers are turning to urban gardening as a way <mark class="active-blank">(6)</mark> reconnect with nature. Balconies, rooftops, and even small windowsills <span class="inactive-blank">____</span> transformed into mini gardens where people grow herbs, vegetables, and flowers. Community gardens, in particular, offer social benefits <span class="inactive-blank">____</span> well as environmental ones, since neighbors often share tools, seeds, and advice. <span class="inactive-blank">____</span> gardening requires patience, many beginners find it surprisingly relaxing once they get used to the routine. <span class="inactive-blank">____</span> climate change makes urban heat more common, green spaces are also proving essential for cooling neighborhoods.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 6 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">to</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">for</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">of</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>Infinitivo después de sustantivo: &#39;a way to reconnect&#39;.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="6" hidden>
+    <div class="text-tag">Texto 2 de 8 · Urban Gardening</div>
+    <div class="passage">More city dwellers are turning to urban gardening as a way <span class="inactive-blank">____</span> reconnect with nature. Balconies, rooftops, and even small windowsills <mark class="active-blank">(7)</mark> transformed into mini gardens where people grow herbs, vegetables, and flowers. Community gardens, in particular, offer social benefits <span class="inactive-blank">____</span> well as environmental ones, since neighbors often share tools, seeds, and advice. <span class="inactive-blank">____</span> gardening requires patience, many beginners find it surprisingly relaxing once they get used to the routine. <span class="inactive-blank">____</span> climate change makes urban heat more common, green spaces are also proving essential for cooling neighborhoods.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 7 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">are being</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">have been</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">were being</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>Voz pasiva en presente continuo: describe una tendencia actual en curso.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="7" hidden>
+    <div class="text-tag">Texto 2 de 8 · Urban Gardening</div>
+    <div class="passage">More city dwellers are turning to urban gardening as a way <span class="inactive-blank">____</span> reconnect with nature. Balconies, rooftops, and even small windowsills <span class="inactive-blank">____</span> transformed into mini gardens where people grow herbs, vegetables, and flowers. Community gardens, in particular, offer social benefits <mark class="active-blank">(8)</mark> well as environmental ones, since neighbors often share tools, seeds, and advice. <span class="inactive-blank">____</span> gardening requires patience, many beginners find it surprisingly relaxing once they get used to the routine. <span class="inactive-blank">____</span> climate change makes urban heat more common, green spaces are also proving essential for cooling neighborhoods.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 8 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">as</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">so</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">such</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>Colocación fija: &#39;as well as&#39; (así como / además de).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="8" hidden>
+    <div class="text-tag">Texto 2 de 8 · Urban Gardening</div>
+    <div class="passage">More city dwellers are turning to urban gardening as a way <span class="inactive-blank">____</span> reconnect with nature. Balconies, rooftops, and even small windowsills <span class="inactive-blank">____</span> transformed into mini gardens where people grow herbs, vegetables, and flowers. Community gardens, in particular, offer social benefits <span class="inactive-blank">____</span> well as environmental ones, since neighbors often share tools, seeds, and advice. <mark class="active-blank">(9)</mark> gardening requires patience, many beginners find it surprisingly relaxing once they get used to the routine. <span class="inactive-blank">____</span> climate change makes urban heat more common, green spaces are also proving essential for cooling neighborhoods.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 9 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">Although</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">Despite</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">Due to</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>&#39;Although&#39; + cláusula completa (sujeto + verbo): &#39;gardening requires patience&#39;.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="9" hidden>
+    <div class="text-tag">Texto 2 de 8 · Urban Gardening</div>
+    <div class="passage">More city dwellers are turning to urban gardening as a way <span class="inactive-blank">____</span> reconnect with nature. Balconies, rooftops, and even small windowsills <span class="inactive-blank">____</span> transformed into mini gardens where people grow herbs, vegetables, and flowers. Community gardens, in particular, offer social benefits <span class="inactive-blank">____</span> well as environmental ones, since neighbors often share tools, seeds, and advice. <span class="inactive-blank">____</span> gardening requires patience, many beginners find it surprisingly relaxing once they get used to the routine. <mark class="active-blank">(10)</mark> climate change makes urban heat more common, green spaces are also proving essential for cooling neighborhoods.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 10 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">As</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">Despite</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">However</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>&#39;As&#39; aquí funciona como conector causal (= &#39;since/because&#39;) seguido de cláusula completa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="10" hidden>
+    <div class="text-tag">Texto 3 de 8 · Learning a New Language</div>
+    <div class="passage">Learning a new language as an adult can feel intimidating, but research <mark class="active-blank">(11)</mark> that consistent daily practice matters more than natural talent. Many learners give up too soon simply <span class="inactive-blank">____</span> they expect fluency within a few months. In reality, becoming comfortable in a new language usually <span class="inactive-blank">____</span> years of steady exposure, not weeks. Apps and online courses have made practice more accessible than ever, <span class="inactive-blank">____</span> traditional classroom learning still offers valuable face-to-face interaction. <span class="inactive-blank">____</span> the method, the most important factor remains regular practice.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 11 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">suggests</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">questions</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">recommends</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>&#39;Suggests&#39; es el verbo típico para reportar un hallazgo de investigación (&#39;research suggests that...&#39;).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="11" hidden>
+    <div class="text-tag">Texto 3 de 8 · Learning a New Language</div>
+    <div class="passage">Learning a new language as an adult can feel intimidating, but research <span class="inactive-blank">____</span> that consistent daily practice matters more than natural talent. Many learners give up too soon simply <mark class="active-blank">(12)</mark> they expect fluency within a few months. In reality, becoming comfortable in a new language usually <span class="inactive-blank">____</span> years of steady exposure, not weeks. Apps and online courses have made practice more accessible than ever, <span class="inactive-blank">____</span> traditional classroom learning still offers valuable face-to-face interaction. <span class="inactive-blank">____</span> the method, the most important factor remains regular practice.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 12 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">because</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">due to</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">despite</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>&#39;Because&#39; + cláusula completa: &#39;they expect fluency...&#39;.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="12" hidden>
+    <div class="text-tag">Texto 3 de 8 · Learning a New Language</div>
+    <div class="passage">Learning a new language as an adult can feel intimidating, but research <span class="inactive-blank">____</span> that consistent daily practice matters more than natural talent. Many learners give up too soon simply <span class="inactive-blank">____</span> they expect fluency within a few months. In reality, becoming comfortable in a new language usually <mark class="active-blank">(13)</mark> years of steady exposure, not weeks. Apps and online courses have made practice more accessible than ever, <span class="inactive-blank">____</span> traditional classroom learning still offers valuable face-to-face interaction. <span class="inactive-blank">____</span> the method, the most important factor remains regular practice.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 13 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">takes</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">spends</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">makes</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>Colocación fija: &#39;take years&#39; (requerir cierto tiempo).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="13" hidden>
+    <div class="text-tag">Texto 3 de 8 · Learning a New Language</div>
+    <div class="passage">Learning a new language as an adult can feel intimidating, but research <span class="inactive-blank">____</span> that consistent daily practice matters more than natural talent. Many learners give up too soon simply <span class="inactive-blank">____</span> they expect fluency within a few months. In reality, becoming comfortable in a new language usually <span class="inactive-blank">____</span> years of steady exposure, not weeks. Apps and online courses have made practice more accessible than ever, <mark class="active-blank">(14)</mark> traditional classroom learning still offers valuable face-to-face interaction. <span class="inactive-blank">____</span> the method, the most important factor remains regular practice.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 14 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">although</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">despite</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">due to</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>&#39;Although&#39; + cláusula completa: &#39;traditional classroom learning still offers...&#39;.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="14" hidden>
+    <div class="text-tag">Texto 3 de 8 · Learning a New Language</div>
+    <div class="passage">Learning a new language as an adult can feel intimidating, but research <span class="inactive-blank">____</span> that consistent daily practice matters more than natural talent. Many learners give up too soon simply <span class="inactive-blank">____</span> they expect fluency within a few months. In reality, becoming comfortable in a new language usually <span class="inactive-blank">____</span> years of steady exposure, not weeks. Apps and online courses have made practice more accessible than ever, <span class="inactive-blank">____</span> traditional classroom learning still offers valuable face-to-face interaction. <mark class="active-blank">(15)</mark> the method, the most important factor remains regular practice.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 15 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">Regardless of</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">Although</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">Because</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>&#39;Regardless of&#39; (independientemente de) + sustantivo (&#39;the method&#39;), sin verbo conjugado después.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="15" hidden>
+    <div class="text-tag">Texto 4 de 8 · Coffee and Health</div>
+    <div class="passage">Coffee is one of the most widely consumed beverages in the world, and its health effects <mark class="active-blank">(16)</mark> debated for decades. Moderate coffee consumption has been <span class="inactive-blank">____</span> with a lower risk of certain diseases, including type 2 diabetes. However, drinking <span class="inactive-blank">____</span> coffee late in the day can interfere with sleep quality. Some people are more sensitive to caffeine <span class="inactive-blank">____</span> others, depending on genetics and tolerance. <span class="inactive-blank">____</span> its reputation as an unhealthy habit, moderate coffee drinking is now considered part of a balanced diet by many nutritionists.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 16 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">have been</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">has been</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">had been</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>Presente perfecto pasivo; el sujeto &#39;effects&#39; es plural, así que el auxiliar es &#39;have&#39;.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="16" hidden>
+    <div class="text-tag">Texto 4 de 8 · Coffee and Health</div>
+    <div class="passage">Coffee is one of the most widely consumed beverages in the world, and its health effects <span class="inactive-blank">____</span> debated for decades. Moderate coffee consumption has been <mark class="active-blank">(17)</mark> with a lower risk of certain diseases, including type 2 diabetes. However, drinking <span class="inactive-blank">____</span> coffee late in the day can interfere with sleep quality. Some people are more sensitive to caffeine <span class="inactive-blank">____</span> others, depending on genetics and tolerance. <span class="inactive-blank">____</span> its reputation as an unhealthy habit, moderate coffee drinking is now considered part of a balanced diet by many nutritionists.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 17 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="false">
+        <span class="opt-letter">a)</span><span class="opt-text">associate</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">associating</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="true">
+        <span class="opt-letter">c)</span><span class="opt-text">associated</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>Voz pasiva: be + participio, colocación fija &#39;associated with&#39;.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="17" hidden>
+    <div class="text-tag">Texto 4 de 8 · Coffee and Health</div>
+    <div class="passage">Coffee is one of the most widely consumed beverages in the world, and its health effects <span class="inactive-blank">____</span> debated for decades. Moderate coffee consumption has been <span class="inactive-blank">____</span> with a lower risk of certain diseases, including type 2 diabetes. However, drinking <mark class="active-blank">(18)</mark> coffee late in the day can interfere with sleep quality. Some people are more sensitive to caffeine <span class="inactive-blank">____</span> others, depending on genetics and tolerance. <span class="inactive-blank">____</span> its reputation as an unhealthy habit, moderate coffee drinking is now considered part of a balanced diet by many nutritionists.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 18 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">too much</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">too many</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">too few</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>&#39;Coffee&#39; es sustantivo incontable, por eso se usa &#39;too much&#39; y no &#39;too many&#39;.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="18" hidden>
+    <div class="text-tag">Texto 4 de 8 · Coffee and Health</div>
+    <div class="passage">Coffee is one of the most widely consumed beverages in the world, and its health effects <span class="inactive-blank">____</span> debated for decades. Moderate coffee consumption has been <span class="inactive-blank">____</span> with a lower risk of certain diseases, including type 2 diabetes. However, drinking <span class="inactive-blank">____</span> coffee late in the day can interfere with sleep quality. Some people are more sensitive to caffeine <mark class="active-blank">(19)</mark> others, depending on genetics and tolerance. <span class="inactive-blank">____</span> its reputation as an unhealthy habit, moderate coffee drinking is now considered part of a balanced diet by many nutritionists.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 19 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">than</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">that</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">as</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>Estructura comparativa: &#39;more sensitive... than others&#39;.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="19" hidden>
+    <div class="text-tag">Texto 4 de 8 · Coffee and Health</div>
+    <div class="passage">Coffee is one of the most widely consumed beverages in the world, and its health effects <span class="inactive-blank">____</span> debated for decades. Moderate coffee consumption has been <span class="inactive-blank">____</span> with a lower risk of certain diseases, including type 2 diabetes. However, drinking <span class="inactive-blank">____</span> coffee late in the day can interfere with sleep quality. Some people are more sensitive to caffeine <span class="inactive-blank">____</span> others, depending on genetics and tolerance. <mark class="active-blank">(20)</mark> its reputation as an unhealthy habit, moderate coffee drinking is now considered part of a balanced diet by many nutritionists.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 20 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">Despite</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">Although</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">Because</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>&#39;Despite&#39; + sustantivo/frase nominal (&#39;its reputation as...&#39;).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="20" hidden>
+    <div class="text-tag">Texto 5 de 8 · Time Management and Procrastination</div>
+    <div class="passage">Procrastination is something almost everyone <mark class="active-blank">(21)</mark> with at some point, especially when tasks feel overwhelming. Breaking a large project <span class="inactive-blank">____</span> smaller, manageable steps can make it feel less intimidating. Setting realistic deadlines, <span class="inactive-blank">____</span> than vague goals, tends to keep people accountable. Some experts suggest working in short, focused sessions <span class="inactive-blank">____</span> by brief breaks, a method known as the Pomodoro technique. <span class="inactive-blank">____</span> these strategies help many people, others still struggle with motivation and may benefit from professional support.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 21 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="false">
+        <span class="opt-letter">a)</span><span class="opt-text">struggle</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="true">
+        <span class="opt-letter">b)</span><span class="opt-text">struggles</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">struggling</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>&#39;Everyone&#39; es un sujeto singular, por eso el verbo lleva -s: &#39;struggles with&#39;.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="21" hidden>
+    <div class="text-tag">Texto 5 de 8 · Time Management and Procrastination</div>
+    <div class="passage">Procrastination is something almost everyone <span class="inactive-blank">____</span> with at some point, especially when tasks feel overwhelming. Breaking a large project <mark class="active-blank">(22)</mark> smaller, manageable steps can make it feel less intimidating. Setting realistic deadlines, <span class="inactive-blank">____</span> than vague goals, tends to keep people accountable. Some experts suggest working in short, focused sessions <span class="inactive-blank">____</span> by brief breaks, a method known as the Pomodoro technique. <span class="inactive-blank">____</span> these strategies help many people, others still struggle with motivation and may benefit from professional support.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 22 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">into</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">in</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">on</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>Colocación fija: &#39;break something into smaller parts&#39;.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="22" hidden>
+    <div class="text-tag">Texto 5 de 8 · Time Management and Procrastination</div>
+    <div class="passage">Procrastination is something almost everyone <span class="inactive-blank">____</span> with at some point, especially when tasks feel overwhelming. Breaking a large project <span class="inactive-blank">____</span> smaller, manageable steps can make it feel less intimidating. Setting realistic deadlines, <mark class="active-blank">(23)</mark> than vague goals, tends to keep people accountable. Some experts suggest working in short, focused sessions <span class="inactive-blank">____</span> by brief breaks, a method known as the Pomodoro technique. <span class="inactive-blank">____</span> these strategies help many people, others still struggle with motivation and may benefit from professional support.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 23 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">rather</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">more</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">instead</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>Colocación fija: &#39;rather than&#39; (en lugar de).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="23" hidden>
+    <div class="text-tag">Texto 5 de 8 · Time Management and Procrastination</div>
+    <div class="passage">Procrastination is something almost everyone <span class="inactive-blank">____</span> with at some point, especially when tasks feel overwhelming. Breaking a large project <span class="inactive-blank">____</span> smaller, manageable steps can make it feel less intimidating. Setting realistic deadlines, <span class="inactive-blank">____</span> than vague goals, tends to keep people accountable. Some experts suggest working in short, focused sessions <mark class="active-blank">(24)</mark> by brief breaks, a method known as the Pomodoro technique. <span class="inactive-blank">____</span> these strategies help many people, others still struggle with motivation and may benefit from professional support.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 24 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">followed</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">following</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">follow</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>Voz pasiva: participio &#39;followed by&#39; (seguido de).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="24" hidden>
+    <div class="text-tag">Texto 5 de 8 · Time Management and Procrastination</div>
+    <div class="passage">Procrastination is something almost everyone <span class="inactive-blank">____</span> with at some point, especially when tasks feel overwhelming. Breaking a large project <span class="inactive-blank">____</span> smaller, manageable steps can make it feel less intimidating. Setting realistic deadlines, <span class="inactive-blank">____</span> than vague goals, tends to keep people accountable. Some experts suggest working in short, focused sessions <span class="inactive-blank">____</span> by brief breaks, a method known as the Pomodoro technique. <mark class="active-blank">(25)</mark> these strategies help many people, others still struggle with motivation and may benefit from professional support.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 25 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">While</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">Despite</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">Due to</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>&#39;While&#39; + cláusula completa, para expresar un contraste: &#39;these strategies help many people&#39;.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="25" hidden>
+    <div class="text-tag">Texto 6 de 8 · Social Media and Attention</div>
+    <div class="passage">Social media platforms are designed to capture attention, and many apps <mark class="active-blank">(26)</mark> specifically engineered to keep users scrolling longer. Notifications, autoplay videos, and infinite feeds all <span class="inactive-blank">____</span> to shorter attention spans over time, according to several studies. <span class="inactive-blank">____</span> these design choices are intentional, few users are fully aware of how they influence behavior. Taking regular breaks from screens, <span class="inactive-blank">____</span> known as a &#39;digital detox,&#39; has become increasingly popular. <span class="inactive-blank">____</span> social media offers real benefits, such as staying connected with distant friends, moderation remains important.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 26 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">are</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">have</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">were</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>Voz pasiva en presente: &#39;are engineered&#39;.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="26" hidden>
+    <div class="text-tag">Texto 6 de 8 · Social Media and Attention</div>
+    <div class="passage">Social media platforms are designed to capture attention, and many apps <span class="inactive-blank">____</span> specifically engineered to keep users scrolling longer. Notifications, autoplay videos, and infinite feeds all <mark class="active-blank">(27)</mark> to shorter attention spans over time, according to several studies. <span class="inactive-blank">____</span> these design choices are intentional, few users are fully aware of how they influence behavior. Taking regular breaks from screens, <span class="inactive-blank">____</span> known as a &#39;digital detox,&#39; has become increasingly popular. <span class="inactive-blank">____</span> social media offers real benefits, such as staying connected with distant friends, moderation remains important.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 27 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">contribute</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">lead</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">add</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>Colocación fija: &#39;contribute to&#39; (contribuir a).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="27" hidden>
+    <div class="text-tag">Texto 6 de 8 · Social Media and Attention</div>
+    <div class="passage">Social media platforms are designed to capture attention, and many apps <span class="inactive-blank">____</span> specifically engineered to keep users scrolling longer. Notifications, autoplay videos, and infinite feeds all <span class="inactive-blank">____</span> to shorter attention spans over time, according to several studies. <mark class="active-blank">(28)</mark> these design choices are intentional, few users are fully aware of how they influence behavior. Taking regular breaks from screens, <span class="inactive-blank">____</span> known as a &#39;digital detox,&#39; has become increasingly popular. <span class="inactive-blank">____</span> social media offers real benefits, such as staying connected with distant friends, moderation remains important.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 28 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">Although</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">Despite</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">Due to</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>&#39;Although&#39; + cláusula completa: &#39;these design choices are intentional&#39;.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="28" hidden>
+    <div class="text-tag">Texto 6 de 8 · Social Media and Attention</div>
+    <div class="passage">Social media platforms are designed to capture attention, and many apps <span class="inactive-blank">____</span> specifically engineered to keep users scrolling longer. Notifications, autoplay videos, and infinite feeds all <span class="inactive-blank">____</span> to shorter attention spans over time, according to several studies. <span class="inactive-blank">____</span> these design choices are intentional, few users are fully aware of how they influence behavior. Taking regular breaks from screens, <mark class="active-blank">(29)</mark> known as a &#39;digital detox,&#39; has become increasingly popular. <span class="inactive-blank">____</span> social media offers real benefits, such as staying connected with distant friends, moderation remains important.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 29 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">commonly</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">common</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">commonness</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>Adverbio que modifica al participio &#39;known&#39;: &#39;commonly known as&#39; (comúnmente conocido como).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="29" hidden>
+    <div class="text-tag">Texto 6 de 8 · Social Media and Attention</div>
+    <div class="passage">Social media platforms are designed to capture attention, and many apps <span class="inactive-blank">____</span> specifically engineered to keep users scrolling longer. Notifications, autoplay videos, and infinite feeds all <span class="inactive-blank">____</span> to shorter attention spans over time, according to several studies. <span class="inactive-blank">____</span> these design choices are intentional, few users are fully aware of how they influence behavior. Taking regular breaks from screens, <span class="inactive-blank">____</span> known as a &#39;digital detox,&#39; has become increasingly popular. <mark class="active-blank">(30)</mark> social media offers real benefits, such as staying connected with distant friends, moderation remains important.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 30 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">While</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">Despite</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">However</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>&#39;While&#39; + cláusula completa para introducir un contraste: &#39;social media offers real benefits&#39;.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="30" hidden>
+    <div class="text-tag">Texto 7 de 8 · Travel and Cultural Exchange</div>
+    <div class="passage">Traveling abroad exposes people to different customs, foods, and ways of thinking, which <mark class="active-blank">(31)</mark> broaden their perspective. Many travelers report feeling more open-minded <span class="inactive-blank">____</span> returning from a trip, having learned to adapt to unfamiliar situations. Language barriers can be challenging, but they also <span class="inactive-blank">____</span> opportunities for creative communication, such as using gestures or simple phrases. Budget travelers often <span class="inactive-blank">____</span> up staying in hostels, which makes it easier to meet people from other countries. <span class="inactive-blank">____</span> its challenges, traveling remains one of the most effective ways to build cultural understanding.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 31 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">can</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">must</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">should</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>&#39;Can&#39; expresa posibilidad general, no obligación.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="31" hidden>
+    <div class="text-tag">Texto 7 de 8 · Travel and Cultural Exchange</div>
+    <div class="passage">Traveling abroad exposes people to different customs, foods, and ways of thinking, which <span class="inactive-blank">____</span> broaden their perspective. Many travelers report feeling more open-minded <mark class="active-blank">(32)</mark> returning from a trip, having learned to adapt to unfamiliar situations. Language barriers can be challenging, but they also <span class="inactive-blank">____</span> opportunities for creative communication, such as using gestures or simple phrases. Budget travelers often <span class="inactive-blank">____</span> up staying in hostels, which makes it easier to meet people from other countries. <span class="inactive-blank">____</span> its challenges, traveling remains one of the most effective ways to build cultural understanding.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 32 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">after</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">since</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">despite</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>Preposición + gerundio: &#39;after returning&#39; (después de regresar).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="32" hidden>
+    <div class="text-tag">Texto 7 de 8 · Travel and Cultural Exchange</div>
+    <div class="passage">Traveling abroad exposes people to different customs, foods, and ways of thinking, which <span class="inactive-blank">____</span> broaden their perspective. Many travelers report feeling more open-minded <span class="inactive-blank">____</span> returning from a trip, having learned to adapt to unfamiliar situations. Language barriers can be challenging, but they also <mark class="active-blank">(33)</mark> opportunities for creative communication, such as using gestures or simple phrases. Budget travelers often <span class="inactive-blank">____</span> up staying in hostels, which makes it easier to meet people from other countries. <span class="inactive-blank">____</span> its challenges, traveling remains one of the most effective ways to build cultural understanding.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 33 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">create</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">make</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">do</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>Colocación fija: &#39;create opportunities&#39; (crear oportunidades).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="33" hidden>
+    <div class="text-tag">Texto 7 de 8 · Travel and Cultural Exchange</div>
+    <div class="passage">Traveling abroad exposes people to different customs, foods, and ways of thinking, which <span class="inactive-blank">____</span> broaden their perspective. Many travelers report feeling more open-minded <span class="inactive-blank">____</span> returning from a trip, having learned to adapt to unfamiliar situations. Language barriers can be challenging, but they also <span class="inactive-blank">____</span> opportunities for creative communication, such as using gestures or simple phrases. Budget travelers often <mark class="active-blank">(34)</mark> up staying in hostels, which makes it easier to meet people from other countries. <span class="inactive-blank">____</span> its challenges, traveling remains one of the most effective ways to build cultural understanding.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 34 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">end</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">turn</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">wind</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>Phrasal verb fijo: &#39;end up + gerundio&#39; (terminar haciendo algo, sin haberlo planeado).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="34" hidden>
+    <div class="text-tag">Texto 7 de 8 · Travel and Cultural Exchange</div>
+    <div class="passage">Traveling abroad exposes people to different customs, foods, and ways of thinking, which <span class="inactive-blank">____</span> broaden their perspective. Many travelers report feeling more open-minded <span class="inactive-blank">____</span> returning from a trip, having learned to adapt to unfamiliar situations. Language barriers can be challenging, but they also <span class="inactive-blank">____</span> opportunities for creative communication, such as using gestures or simple phrases. Budget travelers often <span class="inactive-blank">____</span> up staying in hostels, which makes it easier to meet people from other countries. <mark class="active-blank">(35)</mark> its challenges, traveling remains one of the most effective ways to build cultural understanding.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 35 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">Despite</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">Although</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">Because</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>&#39;Despite&#39; + sustantivo/frase nominal (&#39;its challenges&#39;).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="35" hidden>
+    <div class="text-tag">Texto 8 de 8 · Food and Nutrition Labels</div>
+    <div class="passage">Reading nutrition labels carefully can help people make <mark class="active-blank">(36)</mark> informed choices about what they eat. Many packaged foods contain hidden sugars, <span class="inactive-blank">____</span> can be listed under different names such as syrup or dextrose. Comparing serving sizes is important, <span class="inactive-blank">____</span> two products with similar labels may actually contain very different amounts per serving. Some shoppers find it <span class="inactive-blank">____</span> to check the ingredient list before checking calories, since ingredients are listed in order of quantity. <span class="inactive-blank">____</span> reading labels takes a bit of practice, it quickly becomes a helpful habit for healthier eating.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 36 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">more</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">most</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">much</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>Comparativo: &#39;more informed choices&#39; (frente a otra opción implícita, no se usa superlativo).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="36" hidden>
+    <div class="text-tag">Texto 8 de 8 · Food and Nutrition Labels</div>
+    <div class="passage">Reading nutrition labels carefully can help people make <span class="inactive-blank">____</span> informed choices about what they eat. Many packaged foods contain hidden sugars, <mark class="active-blank">(37)</mark> can be listed under different names such as syrup or dextrose. Comparing serving sizes is important, <span class="inactive-blank">____</span> two products with similar labels may actually contain very different amounts per serving. Some shoppers find it <span class="inactive-blank">____</span> to check the ingredient list before checking calories, since ingredients are listed in order of quantity. <span class="inactive-blank">____</span> reading labels takes a bit of practice, it quickly becomes a helpful habit for healthier eating.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 37 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">which</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">where</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">when</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>Pronombre relativo no restrictivo que se refiere a toda la idea anterior (&#39;hidden sugars&#39;).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="37" hidden>
+    <div class="text-tag">Texto 8 de 8 · Food and Nutrition Labels</div>
+    <div class="passage">Reading nutrition labels carefully can help people make <span class="inactive-blank">____</span> informed choices about what they eat. Many packaged foods contain hidden sugars, <span class="inactive-blank">____</span> can be listed under different names such as syrup or dextrose. Comparing serving sizes is important, <mark class="active-blank">(38)</mark> two products with similar labels may actually contain very different amounts per serving. Some shoppers find it <span class="inactive-blank">____</span> to check the ingredient list before checking calories, since ingredients are listed in order of quantity. <span class="inactive-blank">____</span> reading labels takes a bit of practice, it quickly becomes a helpful habit for healthier eating.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 38 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">since</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">despite</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">although</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>&#39;Since&#39; aquí funciona como conector causal (= &#39;because&#39;) + cláusula completa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="38" hidden>
+    <div class="text-tag">Texto 8 de 8 · Food and Nutrition Labels</div>
+    <div class="passage">Reading nutrition labels carefully can help people make <span class="inactive-blank">____</span> informed choices about what they eat. Many packaged foods contain hidden sugars, <span class="inactive-blank">____</span> can be listed under different names such as syrup or dextrose. Comparing serving sizes is important, <span class="inactive-blank">____</span> two products with similar labels may actually contain very different amounts per serving. Some shoppers find it <mark class="active-blank">(39)</mark> to check the ingredient list before checking calories, since ingredients are listed in order of quantity. <span class="inactive-blank">____</span> reading labels takes a bit of practice, it quickly becomes a helpful habit for healthier eating.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 39 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">helpful</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">help</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">helping</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>Estructura &#39;find it + adjetivo + to-infinitivo&#39;: se necesita un adjetivo, no un verbo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-index="39" hidden>
+    <div class="text-tag">Texto 8 de 8 · Food and Nutrition Labels</div>
+    <div class="passage">Reading nutrition labels carefully can help people make <span class="inactive-blank">____</span> informed choices about what they eat. Many packaged foods contain hidden sugars, <span class="inactive-blank">____</span> can be listed under different names such as syrup or dextrose. Comparing serving sizes is important, <span class="inactive-blank">____</span> two products with similar labels may actually contain very different amounts per serving. Some shoppers find it <span class="inactive-blank">____</span> to check the ingredient list before checking calories, since ingredients are listed in order of quantity. <mark class="active-blank">(40)</mark> reading labels takes a bit of practice, it quickly becomes a helpful habit for healthier eating.</div>
+    <div class="exercise-card">
+      <div class="card-head">
+        <span class="ex-num">Pregunta 40 / 40</span>
+      </div>
+      <div class="q-options"><button type="button" class="opt" data-letter="a" data-correct="true">
+        <span class="opt-letter">a)</span><span class="opt-text">Although</span>
+      </button>
+<button type="button" class="opt" data-letter="b" data-correct="false">
+        <span class="opt-letter">b)</span><span class="opt-text">Despite</span>
+      </button>
+<button type="button" class="opt" data-letter="c" data-correct="false">
+        <span class="opt-letter">c)</span><span class="opt-text">Due to</span>
+      </button></div>
+      <div class="q-footer">
+        <button type="button" class="reveal-btn" data-state="hidden">Ver respuesta</button>
+        <div class="answer-panel" hidden>
+          <p class="justificacion"><span class="just-label">Justificación</span>&#39;Although&#39; + cláusula completa: &#39;reading labels takes a bit of practice&#39;.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <div class="pager">
+      <button type="button" class="pager-btn" id="prev-btn">&larr; Anterior</button>
+      <div class="pager-jump">
+        <span>Ir a la</span>
+        <input type="number" id="jump-input" min="1" max="40" value="1">
+        <span>/ 40</span>
+      </div>
+      <button type="button" class="pager-btn" id="next-btn">Siguiente &rarr;</button>
+    </div>
+  </main>
+
+  <footer>
+    Grupo 1 de 4 · 40 preguntas · Usa las flechas del teclado (&larr; &rarr;) para moverte.
+  </footer>
+
+<script>
+(function () {
+  var total = 40;
+  var current = 0;
+  var revealed = new Set();
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+  var prevBtn = document.getElementById('prev-btn');
+  var nextBtn = document.getElementById('next-btn');
+  var jumpInput = document.getElementById('jump-input');
+  var progressLabel = document.getElementById('progress-label');
+  var progressFill = document.getElementById('progress-fill');
+
+  function updateProgress() {
+    var pct = total ? Math.round((revealed.size / total) * 100) : 0;
+    progressLabel.textContent = revealed.size + ' / ' + total + ' revisadas';
+    progressFill.style.width = pct + '%';
+  }
+
+  function showPage(index) {
+    if (index < 0 || index >= total) return;
+    pages[current].hidden = true;
+    current = index;
+    pages[current].hidden = false;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+    jumpInput.value = current + 1;
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  prevBtn.addEventListener('click', function () { showPage(current - 1); });
+  nextBtn.addEventListener('click', function () { showPage(current + 1); });
+
+  jumpInput.addEventListener('change', function () {
+    var val = parseInt(jumpInput.value, 10);
+    if (!isNaN(val) && val >= 1 && val <= total) {
+      showPage(val - 1);
+    } else {
+      jumpInput.value = current + 1;
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT') return;
+    if (e.key === 'ArrowRight') showPage(current + 1);
+    if (e.key === 'ArrowLeft') showPage(current - 1);
+  });
+
+  pages.forEach(function (page) {
+    var options = page.querySelectorAll('.opt');
+    options.forEach(function (opt) {
+      opt.addEventListener('click', function () {
+        options.forEach(function (o) { o.classList.remove('selected'); });
+        opt.classList.add('selected');
+      });
+    });
+
+    var revealBtn = page.querySelector('.reveal-btn');
+    var panel = page.querySelector('.answer-panel');
+    var idx = page.getAttribute('data-index');
+
+    revealBtn.addEventListener('click', function () {
+      var isShown = revealBtn.getAttribute('data-state') === 'shown';
+      if (isShown) {
+        panel.hidden = true;
+        revealBtn.setAttribute('data-state', 'hidden');
+        revealBtn.textContent = 'Ver respuesta';
+        options.forEach(function (o) {
+          o.classList.remove('correct-reveal', 'incorrect-reveal');
+        });
+        return;
+      }
+      options.forEach(function (o) {
+        var isCorrect = o.getAttribute('data-correct') === 'true';
+        if (isCorrect) o.classList.add('correct-reveal');
+        if (o.classList.contains('selected') && !isCorrect) o.classList.add('incorrect-reveal');
+      });
+      panel.hidden = false;
+      revealBtn.setAttribute('data-state', 'shown');
+      revealBtn.textContent = 'Ocultar respuesta';
+
+      if (!revealed.has(idx)) {
+        revealed.add(idx);
+        updateProgress();
+      }
+    });
+  });
+
+  showPage(0);
+  updateProgress();
+})();
+</script>
+
+</body>
+</html>
